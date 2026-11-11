@@ -124,18 +124,19 @@ def diccionario_gastos(x):
 def ahorro(x):
 
     ahorro_20 = sueldo *.2
+    print(f"\nDeberías ahorrar de forma obligada la cantidad de ${ahorro_20:.2f}")
     if ahorro_20 > x:
-        print(f"\nLamentablemente no puedes ahorrar el 20%, que es ${ahorro_20:.2f}")
+        print(f"\nLamentablemente no puedes ahorrar el 20%")
         print("\nDeberías: Conseguir mas ingresos o reducir tus gustos")
     else:
-        print("\nTu si puedes ahorrar eso, ¡felicidades!")
+        print("\nY si puedes ahorrar esa cantidad, ¡felicidades!")
 
     ahorrare = float(input(f"\nDame una cantidad igual o menor a ${x:.2f}, que es lo que te sobra: $"))
     while ahorrare > x or ahorrare < 1:
         ahorrare = float(input(f"\nLa cantidad debe ser igual o menor a ${x:.2f} y no debe ser menor que 1: $"))
 
     else:
-            print(f"\nVamos a ahorrar la módica cantidad de ${ahorrare:.2f}")
+            print(f"\nVamos a ahorrar la módica cantidad de ${ahorrare:.2f}\n")
 
     return ahorrare     
 
@@ -220,14 +221,21 @@ while True:
             print("Cargando...")
             with open(nombre_archivo, "r") as archivo:
                 perfil_financiero = json.load(archivo)
+                sueldo = perfil_financiero.get("sueldo")
+                dc_gastos = perfil_financiero.get("necesidades")
+                dc_estilo = perfil_financiero.get("estilo")
+                bandera = True
                 print("Proceso completado\n")
+                print(f"Tu sueldo es: ${sueldo:.2f}")
                 break
+                
         else:
             print(f"\nNo encontré ningún archivo con el nombre '{nombre_usuario}'. Intenta nuevamente.\n")
             continue
 
     elif cargar == "n" or cargar == "no":
         print("\nVamos a comenzar\n")
+        bandera = False
         break
     else:
         print("No comprendo esa entrada")
@@ -235,13 +243,14 @@ while True:
     
 
 #Invoca funcion de salario------------------------------------------------------------------#
-
-sueldo = salario()
+if bandera == False:
+    sueldo = salario()
            
 #Invoca funciones, genera diccionario---------
 nb = "NECESIDADES BASICAS"
-print(f"\n{nb}")
-dc_gastos = diccionario_gastos(sueldo)
+if bandera == False:
+    print(f"\n{nb}")
+    dc_gastos = diccionario_gastos(sueldo)
 
 #Muestra en forma de tabla
 tabla_gastos(dc_gastos)
@@ -253,8 +262,6 @@ editar(dc_gastos)
 suma_gastos = sum(dc_gastos.values())
 print(f"Tus gastos de {nb} son de ${suma_gastos:.2f}")
 
-
-
 #Guarda en una variable el resultado de la resta de sueldo - necesidades
 sobra = (sueldo-sum(dc_gastos.values()))
 
@@ -262,8 +269,9 @@ sobra = (sueldo-sum(dc_gastos.values()))
 
 #Invoca funciones, genera diccionario---------
 ev = "GUSTOS / ESTILO DE VIDA"
-print(f"\n{ev}")
-dc_estilo = diccionario_gastos(sobra)
+if bandera == False:
+    print(f"\n{ev}")
+    dc_estilo = diccionario_gastos(sobra)
 
 #Muestra en forma de tabla
 tabla_gastos(dc_estilo)
@@ -280,7 +288,7 @@ remanente = sueldo - suma_gastos - suma_estilo
 ahorro_v = ahorro(remanente)
 
 #Imprime porcentajes
-print("Así se ven tus finanzas")
+print("Así se ven tus finanzas:\n")
 gastos_porcentaje = porcentaje(suma_gastos)
 print(f"Tus Necesidades Básicas: {gastos_porcentaje}%")
 
@@ -294,18 +302,33 @@ print(f"Tu ahorro: {ahorro_porcentaje}%")
 
 #print("¿Desea guardar los datos?")-----PENDIENTE
 
-nombre_usuario = input("Dame un nombre para guardar tu perfil: ").strip().lower()
-nombre_archivo = f"{nombre_usuario}.json"
+#nombre_usuario = input("Dame un nombre para guardar tu perfil: ").strip().lower()
+#nombre_archivo = f"{nombre_usuario}.json"
 
 #Guardar datos en un diccionario----------------------------
-perfil_financiero = {"suedo": sueldo, "necesidades": dc_gastos, "estilo": dc_estilo}
+#perfil_financiero = {"sueldo": sueldo, "necesidades": dc_gastos, "estilo": dc_estilo}
 
 #Guardamos el en el archivo JSON
-with open(nombre_archivo, "w") as archivo:
-    json.dump(perfil_financiero, archivo, indent=4)
+while True:
+    guardar = input("\n¿Quieres guardar los datos ingresados? (S/N): ").strip().lower()
+    if guardar == "s" or guardar == "si":
+        nombre_usuario = input("Dame un nombre para guardar tu perfil: ").strip().lower()
+        nombre_archivo = f"{nombre_usuario}.json"
+        perfil_financiero = {"sueldo": sueldo, "necesidades": dc_gastos, "estilo": dc_estilo}
+        
+        with open(nombre_archivo, "w") as archivo:
+            json.dump(perfil_financiero, archivo, indent=4)
+        print(f"\n¡Listo! Tus datos se han guardado en {nombre_archivo}")
+        break
+        
+    elif guardar == "n" or guardar == "no":
+        print("\nAquí no pasó nada")
+        break
+    else:
+        print("\nNo comprendo lo que quieres decir :s")
+        continue
 
-print(f"¡Listo! Tus datos se han guardado en {nombre_archivo}")
-
+print("\nFin del programa, por favor cierre esta ventana")
 
 ###Invoca función de Necesidades básicas------------------------------
 ##gasto_necesidades, basicasdic = necesidades()
