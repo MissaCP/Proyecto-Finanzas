@@ -131,9 +131,9 @@ def ahorro(x):
     else:
         print("\nY si puedes ahorrar esa cantidad, ¡felicidades!")
 
-    ahorrare = float(input(f"\nDame una cantidad igual o menor a ${x:.2f}, que es lo que te sobra: $"))
+    ahorrare = float(input(f"\nPara el apartado del ahorro, dame una cantidad igual o menor a ${x:.2f}, que es lo que te sobra: $"))
     while ahorrare > x or ahorrare < 1:
-        ahorrare = float(input(f"\nLa cantidad debe ser igual o menor a ${x:.2f} y no debe ser menor que 1: $"))
+        ahorrare = float(input(f"\nLa cantidad debe ser igual o menor a ${x:.2f} y no debe ser menor que $1: $"))
 
     else:
             print(f"\nVamos a ahorrar la módica cantidad de ${ahorrare:.2f}\n")
@@ -300,15 +300,6 @@ print(f"Tu ahorro: {ahorro_porcentaje}%")
 
 #Importar json y nombrar al perfil----------------------------
 
-#print("¿Desea guardar los datos?")-----PENDIENTE
-
-#nombre_usuario = input("Dame un nombre para guardar tu perfil: ").strip().lower()
-#nombre_archivo = f"{nombre_usuario}.json"
-
-#Guardar datos en un diccionario----------------------------
-#perfil_financiero = {"sueldo": sueldo, "necesidades": dc_gastos, "estilo": dc_estilo}
-
-#Guardamos el en el archivo JSON
 while True:
     guardar = input("\n¿Quieres guardar los datos ingresados? (S/N): ").strip().lower()
     if guardar == "s" or guardar == "si":
@@ -328,52 +319,12 @@ while True:
         print("\nNo comprendo lo que quieres decir :s")
         continue
 
-print("\nFin del programa, por favor cierre esta ventana")
-
-###Invoca función de Necesidades básicas------------------------------
-##gasto_necesidades, basicasdic = necesidades()
-##print(f"\nA tu sueldo, restándole estos gastos te queda: ${gasto_necesidades:.2f}")
-##tabla_gastos(basicasdic)
-##
-###Invocar funcion de preguntar si continuar o editar-----------------
-##editar(basicasdic)
-##
-##
-###Invoca función de Estilo de vida------------------------------------
-##remanente_final, restante_dic = estilo()
-##print(f"Esto te queda de tu sueldo sin estos gastos: ${remanente_final:.2f}")
-##tabla_gastos(restante_dic)
-##
-###Invocar funcion de preguntar si continuar o editar-------------------
-##editar(restante_dic)
-##
-##print("De forma mínima y obligada, debes ahorrar el 20% de tu sueldo para:" + "\n"*2 + "Construir un fondo de emergencia\nPagar deudas\nO invertir para tu futuro\n")
-##
-##ahorro20 = sueldo * .2
-##print(f"Esto es lo que debes ahorrar de tu sueldo ${ahorro20:.2f}" )
-##
-###Invoca funcion de ahorro
-##ahorro(remanente_final)
-
-
-
-#detalles
-#HECHO agregarle try except a monto
-
-
-#manejo de errores
-#bucle para que si introduces un monto mayor al restante de tu sueldo no te deje
-#HECHO que te pregunte si quieres modificar algun monto
+print("\nFin del programa. Por favor cierre esta ventana.")
 
 #codigo que puedo hacer
-#hecho#continuar con el ahorro, que te diga cuanto puedes ahorrar y si es el 20 o mas
-#hecho#ademas si quieres ahorrar eso u otra cantidad
 
 #codigo complejo
-#agregarle flexibilidad, salario pagado por semana, quincena
-#agregarle persistencia de datos
 #como hacer para que se muestre cuando sacas dinero para hacer un pago, como yo que lo tengo ahorrado y a veces acumulo mas dinero que loque ncesito
-#hacer una base de datos donde tu puedas ingresar usuario y contraseña y recuerde lo que le has dicho
 #darle opcion para que puedas agregar no sueldo pero algun ingreso extra que te llego fuera de tiempo esperado
 #hacer que se pueda exportar a excel o a una imagen donde se vean tus gastos
  
