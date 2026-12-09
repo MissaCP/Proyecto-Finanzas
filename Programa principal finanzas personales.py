@@ -2,6 +2,7 @@
 
 import json
 import os
+import time
 
 #funcion para generar el sueldo----------------------------------------------------------
 def salario():
@@ -20,7 +21,7 @@ def salario():
                 continue
                  
             while True:
-                    print(f"\n¿Ganas ${sueldo:.2f}? (S/N):")
+                    print(f"\n¿Ganas ${sueldo:.2f}? (S/N): ")
                     seguro = input(str())
                     
                     if seguro.lower() == "s" or seguro.lower() == "si":
@@ -141,59 +142,150 @@ def ahorro(x):
     return ahorrare     
 
 #Funcion para editar o eliminar gastos--------------------------------------------------------
-def editar(x):
+def editar(dic, bandera=False):
+#bandera True es para el segundo diccionario que es el de gustos
     print("Tus gastos son correctos o quieres eliminar/editar algun concepto?\n")
-    
+    suma_gastos = sum(dic.values())
+    #linea siguiente a eliminar 
+    print(f"Recuerda que la suma de tus gastos es de ${suma_gastos:.2f}")
     while True:
-            print("1. Continuar \n2. Editar/Agregar \n3. Eliminar\n")
+            print("1. Continuar \n2. Editar monto de concepto \n3. Agregar \n4. Eliminar\n")
             try:
                 opciones1 = int(input("Introduce opción: "))
-                if opciones1 not in [1, 2, 3]:
+                if opciones1 not in [1, 2, 3, 4]:
                     raise ValueError
                 
             
             except ValueError:
                 print("\nIntroduce un número de opción válido: ")
                 continue
-
+            
+            #continuar
             if opciones1 == 1:
                 print("\nGenial, vamos allá!\n")
                 break
-
-             
+            
+            #editar
             elif opciones1 == 2:
                 while True:
+                    print("\nIntroduce 'cancelar' para salir de esta opción")
                     try:
-                        concepto = str(input("Introduce concepto existente o nuevo: "))
+                        concepto = input("\nIntroduce el nombre de un concepto de la lista: ")
+                        if not concepto.strip():
+                            raise ValueError("El concepto no puede estar vacío")
+
+                        if concepto.strip().lower() == "cancelar":
+                            print("\nOperación cancelada.\n")
+                            concepto = None
+                            break
+                        
+                        if concepto not in dic:
+                            raise ValueError("Este concepto no existe en la lista")
+
+                        break
+
+                    except ValueError as e:
+                        print(f"Error: {e}")
+
+                if concepto is None:
+                    continue
+
+                while True:
+                    try:
+                        monto = input("Introduce monto: ")
+                        if monto.strip().lower() == "cancelar":
+                            break
+
+                        monto = float(monto)
+                        #if monto <= 0:
+                        #    raise ValueError
+
+                        if bandera == False:
+                            print("entrando en bandera false")
+                            print((sueldo - sum(dic.values()) + dic[concepto]))
+                            if monto < (sueldo - sum(dic.values()) + dic[concepto]):
+                                dic[concepto] = monto
+                                print(f"Concepto {concepto}, con monto ${monto:.2f} agregado")
+                                break
+                            elif monto <= 0:
+                                raise ValueError
+                            else:
+                                print("No puedes poner mas cantidad que tu sueldo")
+                                continue
+                        elif bandera == True:
+                            if monto < (sueldo - la_suma_del_dic_de_basicos - este_dic + dic[concepto]):
+                                continue
+                            
+                        break
+                    except ValueError:
+                        print("Error: Debes ingresar un número entero o decimal y mayor a 1")
+                
+                dic[concepto] = monto
+                print("Concepto agregado")
+
+                    
+                    #hacer calculo de sueldo-gastos-valor_del_concepto o sueldo-gastos-gustos-valor_del_concepto
+                    #verificar si no excede el gasto
+                    #agregar a diccionario
+                        
+
+            #agregar
+            elif opciones1 == 3:
+                while True:
+                    try:
+                        concepto = str(input("Introduce un nuevo concepto: "))
                         if not concepto.strip():
                             raise ValueError("El concepto no puede estar vacío")
                         break
                     except ValueError as e:
                         print(f"Error: {e}")
+
                 
                 while True:
                     try:
-                        monto = float(input("Introduce monto: "))
+                        monto = input("Introduce monto: ")
+                        if monto.strip().lower() == "cancelar":
+                            break
+
+                        monto = float(monto)
                         if monto <= 0:
                             raise ValueError
-                        
+
+                        if bandera == False:
+                            if monto < (sueldo - sum(dic.values()) + dic[concepto]):
+                                dic[concepto] = monto
+                                print(f"Concepto {concepto}, con monto ${monto:.2f} agregado")
+                                break
+                            else:
+                                raise ValueError
+                            
+                        if bandera == True:
+                            if monto < (sueldo - la_suma_del_dic_de_basicos - este_dic + dic[concepto]):
+                                continue
+                            
                         break
                     except ValueError:
                         print("Error: Debes ingresar un número entero o decimal y mayor a 1")
                 
-                x[concepto] = monto
-                print("exito")
-                
-            elif opciones1 == 3:
+                dic[concepto] = monto
+                print("Concepto agregado")
+
+
+            
+            #eliminar    
+            elif opciones1 == 4:
                 concepto = input("Dame el nombre del concepto a eliminar: ")
-                if concepto in x:
-                    del x[concepto]
+                if concepto in dic:
+                    del dic[concepto]
                     print(f"\nEl concepto '{concepto}' ha sido eliminado\n")
                 else:
                     print("\nEse concepto no existe en tus gastos\n")
 
+
+            suma_gastos = sum(dic.values())
+            
                     
-            tabla_gastos(x)
+            tabla_gastos(dic)
             continue
 
 
@@ -245,6 +337,9 @@ while True:
 #Invoca funcion de salario------------------------------------------------------------------#
 if bandera == False:
     sueldo = salario()
+
+
+
            
 #Invoca funciones, genera diccionario---------
 nb = "NECESIDADES BASICAS"
@@ -256,11 +351,19 @@ if bandera == False:
 tabla_gastos(dc_gastos)
 
 #Edita diccionario
-editar(dc_gastos)
+#editar(dc_gastos)
 
-#Muestra suma de valores de diccionario
+#Muestra suma de valores de diccionario antes de editar
 suma_gastos = sum(dc_gastos.values())
 print(f"Tus gastos de {nb} son de ${suma_gastos:.2f}")
+
+#Prueba de editar dic
+editar(dc_gastos)
+
+#Muestra la suma despues de editar
+suma_basicas = sum(dc_gastos.values())
+print(f"Tus gastos de {nb} son de ${suma_basicas:.2f}")
+
 
 #Guarda en una variable el resultado de la resta de sueldo - necesidades
 sobra = (sueldo-sum(dc_gastos.values()))
@@ -277,11 +380,19 @@ if bandera == False:
 tabla_gastos(dc_estilo)
 
 #Edita diccionario
-editar(dc_estilo)
+#editar(dc_estilo)
 
 #Muestra suma de valores de diccionario
 suma_estilo = sum(dc_estilo.values())
 print(f"Tus gastos de {ev} son de ${suma_estilo:.2f}")
+
+#Edita diccionario
+editar(dc_estilo, True)
+
+#Muestra la suma despues de editar
+suma_estilo = sum(dc_estilo.values())
+print(f"Tus gastos de {ev} son de ${suma_estilo:.2f}")
+
 
 #Cuanto queda libre
 remanente = sueldo - suma_gastos - suma_estilo
@@ -289,6 +400,7 @@ ahorro_v = ahorro(remanente)
 
 #Imprime porcentajes
 print("Así se ven tus finanzas:\n")
+
 gastos_porcentaje = porcentaje(suma_gastos)
 print(f"Tus Necesidades Básicas: {gastos_porcentaje}%")
 
